@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amai Bakery</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <div class="container nav-content">
+      <a href="#" class="logo">🍰 Amai Bakery</a>
+      <button class="cart-btn" id="openCartBtn">
+        🛒 Keranjang (<span id="cartCount">0</span>)
+      </button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <h1>Kue Hangat & Manis Setiap Hari</h1>
+      <p>Dibuat segar dari bahan pilihan tanpa pengawet untuk setiap momen spesialmu.</p>
+      <a href="#katalog" class="btn-primary">Lihat Menu Kue</a>
+    </div>
+  </section>
+
+  <main class="container section" id="katalog">
+    <div class="section-header">
+      <h2>Menu Pilihan Kami</h2>
+      <div class="filter-buttons" id="filterButtons">
+        <button class="filter-btn active" data-category="Semua">Semua</button>
+        <button class="filter-btn" data-category="Kue Ulang Tahun">Kue Ulang Tahun</button>
+        <button class="filter-btn" data-category="Pastry & Roti">Pastry & Roti</button>
+        <button class="filter-btn" data-category="Cupcake & Dessert">Cupcake & Dessert</button>
+      </div>
+    </div>
+
+    <div class="product-grid" id="productGrid"></div>
+  </main>
+
+  <div class="overlay" id="cartOverlay"></div>
+  <aside class="cart-drawer" id="cartDrawer">
+    <div class="cart-header">
+      <h3>Keranjang Belanja</h3>
+      <button class="close-btn" id="closeCartBtn">&times;</button>
+    </div>
+
+    <div class="cart-items" id="cartItems">
+      <p class="empty-msg">Keranjang masih kosong.</p>
+    </div>
+
+    <form class="checkout-form" id="checkoutForm">
+      <h4>Detail Pemesanan</h4>
+      <input type="text" id="customerName" placeholder="Nama Lengkap" required />
+      <input type="tel" id="customerWa" placeholder="Nomor WhatsApp (cth: 08123456789)" required />
+
+      <label for="deliveryMethod">Metode Pengiriman:</label>
+      <select id="deliveryMethod">
+        <option value="kurir">Kurir Toko (+Rp 15.000)</option>
+        <option value="ambil">Ambil di Toko (Gratis)</option>
+      </select>
+
+      <textarea id="customerAddress" rows="2" placeholder="Alamat lengkap pengiriman..." required></textarea>
+
+      <div class="summary-box">
+        <div class="summary-row">
+          <span>Subtotal</span>
+          <span id="subtotalText">Rp 0</span>
+        </div>
+        <div class="summary-row">
+          <span>Ongkos Kirim</span>
+          <span id="shippingText">Rp 15.000</span>
+        </div>
+        <div class="summary-row total">
+          <span>Total Bayar</span>
+          <span id="totalText">Rp 15.000</span>
+        </div>
+      </div>
+
+      <button type="submit" class="btn-primary full-width">Pesan Sekarang</button>
+    </form>
+  </aside>
+
+  <div class="modal" id="orderModal">
+    <div class="modal-content">
+      <h3>🎉 Pesanan Diterima!</h3>
+      <div id="orderSummaryDetail"></div>
+      <button class="btn-primary full-width" id="closeModalBtn">Selesai</button>
+    </div>
+  </div>
+
+  <footer class="footer">
+    <p>&copy; 2026 Amai Bakery. Buka setiap hari 08.00 – 20.00 WIB.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
